@@ -91,23 +91,28 @@
   in {
     nixosConfigurations.vm-aarch64 = mkSystem "vm-aarch64" {
       system = "aarch64-linux";
-      user   = "mitchellh";
+      user   = "cameron";
     };
 
     nixosConfigurations.vm-aarch64-utm = mkSystem "vm-aarch64-utm" {
       system = "aarch64-linux";
-      user   = "mitchellh";
+      user   = "cameron";
+    };
+
+    nixosConfigurations.vm-intel = mkSystem "vm-intel" {
+      system = "x86_64-linux";
+      user   = "cameron";
     };
 
     nixosConfigurations.wsl = mkSystem "wsl" {
       system = "x86_64-linux";
-      user   = "mitchellh";
+      user   = "cameron";
       wsl    = true;
     };
 
     darwinConfigurations.macbook-pro-m1 = mkSystem "macbook-pro-m1" {
       system = "aarch64-darwin";
-      user   = "mitchellh";
+      user   = "cameron";
       darwin = true;
     };
   };
