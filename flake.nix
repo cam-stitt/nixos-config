@@ -83,6 +83,12 @@
         ibus_1_5_29 = inputs.nixpkgs-old-ibus.legacyPackages.${system}.ibus;
         ibus_1_5_31 = unstable.ibus;
       })
+      (final: prev: {
+        unstable = import nixpkgs-unstable {
+          system = prev.system;
+          config.allowUnfree = true;
+        };
+      })
     ];
 
     mkSystem = import ./lib/mksystem.nix {
