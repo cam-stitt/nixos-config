@@ -84,7 +84,7 @@
         ibus_1_5_31 = unstable.ibus;
       })
       (final: prev: {
-        unstable = import nixpkgs-unstable {
+        unstable = import inputs.nixpkgs-unstable {
           system = prev.system;
           config.allowUnfree = true;
           config.permittedInsecurePackages = [
