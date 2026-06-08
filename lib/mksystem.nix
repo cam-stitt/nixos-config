@@ -47,10 +47,10 @@ in systemFunc rec {
     # An existing Linux builder is needed to initially bootstrap
     # `nix-rosetta-builder`. After the first `darwin-rebuild switch`,
     # `nix-rosetta-builder` can rebuild itself.
-    inputs.nix-rosetta-builder.darwinModules.default
-    {
+    #inputs.nix-rosetta-builder.darwinModules.default
+    #{
       # see available options in module.nix's `options.nix-rosetta-builder`
-      nix-rosetta-builder.onDemand = true;
+      #nix-rosetta-builder.onDemand = true;
 
       # The cache.nixos.org substitute for openapv 0.2.1.2 has a NAR hash
       # mismatch. Force this one package to build from source in the builder
@@ -69,8 +69,8 @@ in systemFunc rec {
 
       # `nix-rosetta-builder` depends on `lima`, which is currently
       # marked insecure in nixpkgs.
-      nixpkgs.config.permittedInsecurePackages = [ "lima-1.2.2" ];
-    }
+      #nixpkgs.config.permittedInsecurePackages = [ "lima-1.2.2" ];
+    #}
   ] ++ [
     machineConfig
     userOSConfig
