@@ -161,7 +161,6 @@ in {
 
   services.colima = {
     enable = isDarwin;
-    colimaHomeDir = "/Users/cameronstitt/.config/colima";
     profiles = {
       default = {
         isActive = true;
