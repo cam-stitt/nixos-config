@@ -35,7 +35,7 @@ floating_modifier $mod
 bindsym $mod+d exec rofi -no-lazy-grab -show run
 
 # start a terminal
-bindsym $mod+Return exec kitty
+bindsym $mod+Return exec ghostty --gtk-single-instance=true
 
 bindsym $mod+h split h
 bindsym $mod+v split v

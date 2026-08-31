@@ -36,6 +36,22 @@
       }
 
       {
+        name = "docker";
+      }
+
+      {
+        name = "docker-compose";
+      }
+
+      {
+        name = "docker-credential-helper";
+      }
+
+      {
+        name = "docker-buildx";
+      }
+
+      {
         name = "hashicorp/internal/docker-credential-doormat";
       }
 
@@ -90,9 +106,9 @@
       "hammerspoon"
       "postman"
       "google-chrome"
-      "docker"
       "pgadmin4"
       "emacs-mac"
+      "ghostty"
     ];
   };
 

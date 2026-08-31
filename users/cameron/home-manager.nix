@@ -53,6 +53,7 @@ in {
     pkgs.feh
     pkgs.ngrok
     pkgs.pgadmin4
+    pkgs.ghostty
   ]) ++ builtins.filter lib.attrsets.isDerivation (builtins.attrValues pkgs.nerd-fonts);
 
   home.sessionVariables = {
@@ -112,19 +113,6 @@ in {
     };
   };
 
-  programs.kitty = {
-      enable = true;
-      darwinLaunchOptions = [
-          "--single-instance"
-      ];
-      environment = {
-      };
-      extraConfig = builtins.readFile ./kitty;
-      shellIntegration = {
-          enableFishIntegration = true;
-      };
-  };
-
   # xsession.windowManager.i3 = {
   #   enable = (isLinux && !isWSL);
   # };
@@ -154,6 +142,10 @@ in {
       enable = true;
       source = ./code/AGENTS.md;
     };
+    ".config/ghostty/config" = {
+      enable = true;
+      source = ./ghostty/config;
+    };
   };
 
   xdg.configFile = {
@@ -165,5 +157,60 @@ in {
   services.gnome-keyring = {
     enable = (isLinux && !isWSL);
     components = [ "pkcs11" "secrets" "ssh" ];
+  };
+
+  services.colima = {
+    enable = isDarwin;
+    colimaHomeDir = "/Users/cameronstitt/.config/colima";
+    profiles = {
+      default = {
+        isActive = true;
+        isService = true;
+        settings = {
+          cpu = 10;
+          disk = 100;
+          memory = 16;
+          arch = "host";
+          runtime = "docker";
+          modelRunner = "docker";
+          hostname = null;
+          kubernetes = {
+            enabled = false;
+            version = "v1.35.0+k3s1";
+            k3sArgs = ["--disable=traefik"];
+            port = 0;
+          };
+          autoActivate = true;
+          network = {
+            address = true;
+            mode = "shared";
+            interface = "en0";
+            preferredRoute = false;
+            dns = [];
+            dnsHosts = {
+              "host.docker.internal" = "host.lima.internal";
+            };
+            hostAddresses = false;
+          };
+          forwardAgent = false;
+          docker = {};
+          vmType = "vz";
+          portForwarder = "grpc";
+          rosetta = true;
+          binfmt = true;
+          nestedVirtualization = false;
+          mountType = "virtiofs";
+          mountInotify = false;
+          cpuType = "host";
+          provision = [];
+          sshConfig = true;
+          sshPort = 0;
+          mounts = [];
+          diskImage = "";
+          rootDisk = 20;
+          env = {};
+        };
+      };
+    };
   };
 }
