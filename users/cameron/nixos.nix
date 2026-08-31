@@ -32,6 +32,4 @@
 
   # required for WSL environments to remotely run vscode
   programs.nix-ld.enable = true;
-
-  nixpkgs.overlays = import ../../lib/overlays.nix;
 }

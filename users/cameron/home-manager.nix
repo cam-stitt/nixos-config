@@ -54,6 +54,7 @@ in {
     pkgs.ngrok
     pkgs.pgadmin4
     pkgs.ghostty
+    pkgs.tailscale
   ]) ++ builtins.filter lib.attrsets.isDerivation (builtins.attrValues pkgs.nerd-fonts);
 
   home.sessionVariables = {
