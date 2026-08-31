@@ -44,6 +44,12 @@ in systemFunc rec {
   ] ++ optionals isLinux [
     inputs.nix-snapd.nixosModules.default
   ] ++ optionals darwin [
+    {
+      nixpkgs.config.permittedInsecurePackages = [
+        "lima-full-1.2.2"
+        "lima-additional-guestagents-1.2.2"
+      ];
+    }
     # An existing Linux builder is needed to initially bootstrap
     # `nix-rosetta-builder`. After the first `darwin-rebuild switch`,
     # `nix-rosetta-builder` can rebuild itself.

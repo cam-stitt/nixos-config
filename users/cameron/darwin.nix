@@ -15,11 +15,11 @@
     enable = true;
     brews = [
       {
-        name = "koekeishiya/formulae/yabai";
+        name = "asmvik/formulae/yabai";
       }
 
       {
-        name = "koekeishiya/formulae/skhd";
+        name = "asmvik/formulae/skhd";
       }
 
       {
@@ -98,6 +98,11 @@
 
       {
         name = "railwaycat/emacsmacport";
+      }
+
+      {
+        name = "asmvik/formulae";
+        trusted = true;
       }
     ];
 
