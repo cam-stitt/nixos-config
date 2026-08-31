@@ -161,6 +161,7 @@ in {
 
   services.colima = {
     enable = isDarwin;
+    colimaHomeDir = "${config.xdg.configHome}/colima";
     profiles = {
       default = {
         isActive = true;

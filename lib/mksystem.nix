@@ -62,16 +62,16 @@ in systemFunc rec {
       # mismatch. Force this one package to build from source in the builder
       # image instead of making every Linux dependency skip the cache.
       # Try to remove this whenever we update nixpkgs.
-      nix-rosetta-builder.potentiallyInsecureExtraNixosModule = {
-        nixpkgs.overlays = [
-          (_final: prev: {
-            openapv = prev.openapv.overrideAttrs (_old: {
-              allowSubstitutes = false;
-              preferLocalBuild = true;
-            });
-          })
-        ];
-      };
+      # nix-rosetta-builder.potentiallyInsecureExtraNixosModule = {
+      #   nixpkgs.overlays = [
+      #     (_final: prev: {
+      #       openapv = prev.openapv.overrideAttrs (_old: {
+      #         allowSubstitutes = false;
+      #         preferLocalBuild = true;
+      #       });
+      #     })
+      #   ];
+      # };
 
       # `nix-rosetta-builder` depends on `lima`, which is currently
       # marked insecure in nixpkgs.
