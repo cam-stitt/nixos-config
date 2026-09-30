@@ -55,6 +55,8 @@ in {
     pkgs.pgadmin4
     pkgs.ghostty
     pkgs.tailscale
+  ]) ++ (lib.optionals (isDarwin) [
+    pkgs.lima
   ]) ++ builtins.filter lib.attrsets.isDerivation (builtins.attrValues pkgs.nerd-fonts);
 
   home.sessionVariables = {
@@ -163,10 +165,11 @@ in {
   services.colima = {
     enable = isDarwin;
     colimaHomeDir = "${config.xdg.configHome}/colima";
+    limaHomeDir = "${config.xdg.configHome}/colima/_lima";
     profiles = {
       default = {
         isActive = true;
-        isService = true;
+        isService = false;
         settings = {
           cpu = 10;
           disk = 100;

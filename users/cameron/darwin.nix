@@ -114,6 +114,7 @@
       "pgadmin4"
       "emacs-mac"
       "ghostty"
+      "ngrok"
     ];
   };
 
