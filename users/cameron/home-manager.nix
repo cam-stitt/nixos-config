@@ -44,6 +44,7 @@ in {
     pkgs.font-awesome
     pkgs.devbox
     pkgs.wget
+    pkgs.claude-code
   ] ++ (lib.optionals (isLinux && !isWSL) [
     pkgs.rofi
     pkgs.firefox

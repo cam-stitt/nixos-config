@@ -25,5 +25,9 @@
     '';
   };
 
+  environment.systemPackages = with pkgs; [
+    gnumake
+  ];
+
   system.stateVersion = "23.05";
 }
